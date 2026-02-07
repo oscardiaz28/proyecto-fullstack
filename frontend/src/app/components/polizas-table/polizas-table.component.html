@@ -1,0 +1,52 @@
+<table class="w-full text-sm text-left text-gray-500 dark:text-gray-400">
+    <thead class="text-xs text-gray-700 uppercase bg-gray-50 ">
+        <tr>
+            <th scope="col" class="py-3 px-6">N° Documento</th>
+            <th scope="col" class="py-3 px-6">Cuota</th>
+            <th scope="col" class="py-3 px-6">Empresa que Paga</th>
+            <th scope="col" class="py-3 px-6">Medio</th>
+            <th scope="col" class="py-3 px-6">Banco</th>
+            <th scope="col" class="py-3 px-6"># OP.</th>
+            <th scope="col" class="py-3 px-6">Fecha</th>
+            <th scope="col" class="py-3 px-6">Moneda</th>
+            <th scope="col" class="py-3 px-6">Importe</th>
+            <th scope="col" class="py-3 px-6">T.C</th>
+            <th scope="col" class="py-3 px-6">Equiv Soles</th>
+            <th scope="col" class="py-3 px-6">
+                Acciones
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @for( poliza of polizas; track poliza.id ){
+        <tr class="hover:bg-gray-100">
+            <td class="py-4 px-6 text-black/70">{{ poliza.numeroDocumento }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.cuota }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.empresa }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.medioPago.nombre }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.banco.nombre }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.numeroOperacion }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.fecha | date }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.moneda.nombre }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.importe | currency: "USD" }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.tipoCambio }}</td>
+            <td class="py-4 px-6 text-black/70">{{ poliza.equivalenteSoles | currency: "USD" }}</td>
+
+            <td class="p-3 px-5 flex flex-col items-center justify-center gap-2">
+                <button 
+                  [routerLink]="['/polizas', poliza.id]"
+                type="button"
+                    class="text-sm bg-blue-500 hover:bg-blue-700 text-white py-1 px-2 rounded focus:outline-none focus:shadow-outline">
+                    Editar
+                </button>
+                <button 
+                (click)="delete.emit(poliza.id)"
+                type="button"
+                    class="text-sm bg-red-500 hover:bg-red-700 text-white py-1 px-2 rounded focus:outline-none focus:shadow-outline">
+                    Eliminar
+                </button>
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

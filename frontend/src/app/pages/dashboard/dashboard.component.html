@@ -1,0 +1,16 @@
+<div class="p-4">
+
+    <div class="container mx-auto">
+
+        <app-filters (filtersChange)="onFiltersChange($event)" />
+        
+        <app-polizas-table [polizas]="polizas" (delete)="delete($event)" />
+
+        <app-paginacion [total]="total" [totalPages]="totalPages" [page]="page" (pageChange)="onPageChange($event)" />
+
+        @if( showConfirmModal ){
+            <app-confirm-modal (modalEmitter)="handleModal($event)" />
+        }
+        
+    </div>
+</div>

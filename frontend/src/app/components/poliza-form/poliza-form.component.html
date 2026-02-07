@@ -1,0 +1,50 @@
+<div class="flex items-center justify-center mt-10">
+
+    <div class="container mx-auto">
+
+        <div class="bg-white w-full max-w-lg mx-auto rounded-lg shadow-lg p-6">
+
+            <h2 class="text-xl font-semibold mb-4">Editar Políza</h2>
+
+            <form [formGroup]="form" class="space-y-4" (ngSubmit)="save()">
+
+
+                <div class="flex flex-col gap-2">
+                    <label for="">N° Documento</label>
+                    <input type="text" class="border border-gray-200 rounded-sm outline-0 text-base p-1 px-3" formControlName="numeroDocumento" />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="">N° Operación</label>
+                    <input type="text" class="border border-gray-200 rounded-sm outline-0 text-base p-1 px-3" formControlName="numeroOperacion" />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="">Importe</label>
+                    <input type="number" class="border border-gray-200 rounded-sm outline-0 text-base p-1 px-3" formControlName="importe" />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="">Tipo Cambio</label>
+                    <input type="number" class="border border-gray-200 rounded-sm outline-0 text-base p-1 px-3" formControlName="tipoCambio" />
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label for="">Equiv Soles</label>
+                    <input type="number" class="border border-gray-200 rounded-sm outline-0 text-base p-1 px-3" formControlName="equivalenteSoles" />
+                </div>
+                
+
+                <div class="flex justify-end gap-3">
+                    <button 
+                    [routerLink]="['/dashboard']"
+                    type="button" class="border border-gray-200 p-1 px-3 rounded-sm" >Cancelar</button>
+                    <button type="submit" class="bg-[#24354C] p-1 px-3 text-white rounded-sm" >Guardar</button>
+                </div>
+
+            </form>
+        </div>
+
+    </div>
+
+</div>

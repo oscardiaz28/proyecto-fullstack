@@ -1,0 +1,26 @@
+<div class="border border-gray-100 shadow-xs p-4">
+    
+    <div class="container mx-auto flex items-center justify-between">
+
+        <h1 class="font-bold text-2xl">Polizas</h1>
+
+        <div class="text-black flex items-center gap-2">
+            <button 
+            routerLink="/"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLinkActive="bg-[#24354C] text-white"
+            class="py-1 px-4 cursor-pointer rounded-md border border-gray-200 shadow-sm">
+                <p>Importar</p>
+            </button>
+            <button 
+            routerLink="/dashboard"
+            [routerLinkActiveOptions]="{ exact: true }"
+            routerLinkActive="bg-[#24354C] text-white"
+            class="py-1 px-4 cursor-pointer rounded-md border border-gray-200 shadow-sm">
+                <p>Dashboard</p>
+            </button>
+        </div>
+
+    </div>
+
+</div>

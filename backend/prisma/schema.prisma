@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Poliza{
+  id Int @id @default(autoincrement())
+  numeroDocumento String
+  cuota String
+  empresa String
+  numeroOperacion String?
+  fecha DateTime @db.Date
+  importe Decimal @db.Decimal(12, 2)
+  tipoCambio Decimal @db.Decimal(12, 2)
+  equivalenteSoles Decimal @db.Decimal(12, 2)
+
+  bancoId Int
+  monedaId Int
+  medioPagoId Int
+
+  banco           Banco      @relation(fields: [bancoId], references: [id])
+  moneda          Moneda     @relation(fields: [monedaId], references: [id])
+  medioPago       MedioPago  @relation(fields: [medioPagoId], references: [id])
+
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@index([bancoId])
+  @@index([monedaId])
+  @@index([fecha])
+
+  @@index([bancoId, monedaId, fecha])
+}
+
+
+model Banco {
+  id      Int      @id @default(autoincrement())
+  nombre  String   @unique
+  polizas Poliza[]
+}
+
+model Moneda {
+  id      Int      @id @default(autoincrement())
+  nombre  String   @unique
+  polizas Poliza[]
+}
+
+model MedioPago {
+  id      Int      @id @default(autoincrement())
+  nombre  String   @unique
+  polizas Poliza[]
+}

@@ -1,0 +1,49 @@
+<div class="flex items-center justify-center">
+
+    <div class="w-full max-w-3xl text-center mt-8">
+
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900">
+            Importar Polizas
+        </h1>
+
+        <div
+            class="mt-10 border-2 border-dashed border-gray-300 rounded-xl p-10 flex flex-col items-center justify-center relative">
+
+            <div class="w-16 h-16 rounded-full bg-teal-100 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-500" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 12V4m0 0l-4 4m4-4l4 4" />
+                </svg>
+            </div>
+
+            <p class="text-gray-900 font-medium text-lg">
+                Selecciona el archivo excel
+            </p>
+
+            <input [disabled]="this.isUploading" (change)="onFileSelected($event)" type="file" class="mt-6 inline-flex items-center gap-2 px-6 py-2.5 border
+             border-gray-300 rounded-lg text-gray-700" />
+
+            @if( this.isUploading ){
+            <div class="absolute inset-0 bg-white flex items-center justify-center">
+                <div class="flex items-center justify-center flex-col gap-2">
+                    <p class="text-base ">Procesando archivo, un momento por favor...</p>
+                    <div class="w-8 h-8 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin">
+                    </div>
+                </div>
+            </div>
+            }
+
+        </div>
+
+        @if( this.hasUploadSuccessfully ){
+        <div class="mt-10 flex flex-col gap-2 items-center">
+            <p>Se ha cargado correctamente el archivo</p>
+            <a [routerLink]="['/dashboard']" class="bg-[#24354C] p-2 px-3 rounded-sm text-white">Ir a Dashboard</a>
+        </div>
+        }
+
+    </div>
+
+
+</div>
